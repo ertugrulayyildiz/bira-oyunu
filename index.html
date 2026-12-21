@@ -228,7 +228,7 @@ button,input,select{font:inherit}button{cursor:pointer;border-radius:10px;border
 var BG = (function () {
   var ROLES = ['Perakendeci', 'Toptancı', 'Distribütör', 'Fabrika'];
   var DEMAND = [];
-  for (var w = 1; w <= 60; w++) DEMAND.push(w <= 4 ? 4 : 8);
+  for (var w = 1; w <= 60; w++) DEMAND.push(w <= 4 ? 4 : w <= 14 ? 8 : w <= 24 ? 12 : 8);
   var P = { I0: 12, q0: 4, h: 0.5, b: 1.0 };
   var BOTS = {
     tipik: { theta: 0.36, alpha: 0.26, beta: 0.34, Sstar: 12 },
@@ -856,7 +856,7 @@ function resultsHTML(res, weeks, me, idp, bots) {
     html: `<div class="kpis"><div class="kpi"><b>${tr2.format(team)} TL</b>takımın toplam maliyeti</div>${meLine}
 <div class="kpi" style="--c:var(--f)"><b>${top.bullwhip == null ? '—' : tr1.format(top.bullwhip)}</b>en yüksek kamçı oranı (${top.role})</div>
 <div class="kpi" style="--c:var(--d)"><b>${Math.max(...sum.map((s) => s.peak))} kasa</b>zincirdeki en büyük sipariş</div></div>
-<p class="note">Müşteri talebi: ilk 4 hafta 4 kasa, 5. haftadan sonra hep 8 kasa. Siparişlerdeki ve stoklardaki bütün dalgalanmayı zincirin kendisi üretti.${botNote}</p>
+<p class="note">Müşteri talebi yalnızca üç kez değişti: 5. haftada 4'ten 8'e, 15. haftada 12'ye çıktı, 25. haftada yeniden 8'e indi. Siparişlerdeki ve stoklardaki büyük dalgalanmayı zincirin kendisi üretti.${botNote}</p>
 <div class="charts"><div><h3>Verilen siparişler</h3><svg class="chart" id="${idp}O" role="img" aria-label="Haftalara göre dört rolün siparişleri ve müşteri talebi"></svg><div id="${idp}OL"></div></div>
 <div><h3>Net stok (stok − birikmiş)</h3><svg class="chart" id="${idp}N" role="img" aria-label="Haftalara göre dört rolün net stoku"></svg><div id="${idp}NL"></div></div></div>
 <div class="scroll"><table><thead><tr><th>Rol</th><th>Maliyet (TL)</th><th>Kamçı oranı</th><th>En büyük sipariş</th><th>En düşük net stok</th><th>En yüksek net stok</th></tr></thead><tbody>
@@ -1028,7 +1028,7 @@ function renderStudent() {
     if (st.resKey !== key) {
       st.resKey = key;
       const r = resultsHTML(res, weeks, k, 'res', S.bots), big = r.sum.reduce((a, s) => s.peak > a.peak ? s : a, r.sum[0]);
-      $('resTitle').textContent = `Oyun bitti: talep en çok 8 kasaydı, zincirdeki en büyük sipariş ${tr0.format(big.peak)} kasa oldu (${big.role.toLocaleLowerCase('tr-TR')}, ${big.peakWeek}. hafta)`;
+      $('resTitle').textContent = `Oyun bitti: talep en çok 12 kasaydı, zincirdeki en büyük sipariş ${tr0.format(big.peak)} kasa oldu (${big.role.toLocaleLowerCase('tr-TR')}, ${big.peakWeek}. hafta)`;
       $('resLead').textContent = `Takım ${me.team}, ${weeks} hafta oynandı.`;
       $('resBody').innerHTML = r.html; show('results'); drawResults(res, weeks, 'res');
     }
